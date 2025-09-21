@@ -1,0 +1,35 @@
+// Top-level build file
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        // Android Gradle plugin compatible with Gradle 8.1.1 and Java 17
+        classpath 'com.android.tools.build:gradle:8.1.1'
+
+        // Kotlin Gradle plugin (update to latest stable for your dependencies)
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:1.9.10"
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+// Optional: customize build directories
+rootProject.buildDir = "../build"
+subprojects {
+    project.buildDir = "${rootProject.buildDir}/${project.name}"
+}
+subprojects {
+    project.evaluationDependsOn(":app")
+}
+
+// Task to clean build
+tasks.register("clean", Delete) {
+    delete rootProject.buildDir
+}
